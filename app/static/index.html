@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Parkir — Motor &amp; Mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf8f4;--ink:#1a1a18;--secondary:#4a4845;--muted:#8a8683;--hairline:#d8d3cc;--display:'Cormorant Garamond',serif;--body:'Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid var(--hairline);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+header .brand{font-family:var(--display);font-size:1.5rem}
+nav a{margin-left:2rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary)}
+main{max-width:1100px;margin:0 auto;padding:4rem 2rem 6rem}
+.label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(2.8rem,7vw,4.5rem);line-height:1.1;margin-top:1rem}
+h2{font-family:var(--display);font-weight:300;font-size:2rem;margin-top:1rem}
+p.lead{color:var(--secondary);margin-top:1rem;max-width:34rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem;border-top:1px solid var(--hairline);padding-top:2rem}
+.stat b{font-family:var(--display);font-weight:300;font-size:3rem;display:block;line-height:1}
+.stat span{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+section{margin-top:6rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.field{margin-top:1.5rem}
+.field label{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.field input,.field select{width:100%;background:transparent;border:1px solid var(--hairline);padding:.9rem 1rem;font-family:var(--body);font-size:1rem;color:var(--ink)}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);padding:.9rem 1.8rem;font-family:var(--body);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.notice{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:1rem 0;margin:3rem 0;font-family:var(--display);font-style:italic;font-size:1.125rem}
+.notice.error{color:#8b1a1a}
+.card{border-top:1px solid var(--hairline);padding:1.5rem 0}
+.card h3{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.meta{color:var(--secondary);font-size:.9rem;margin-top:.25rem}
+.chip{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+footer{border-top:1px solid var(--hairline);padding:2rem;max-width:1100px;margin:0 auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav a{margin-left:1rem}}
+</style>
+</head>
+<body>
+<header><div class="brand">Sistem Parkir</div><nav><a href="#masuk">Masuk</a><a href="#parkir">Parkir</a><a href="#riwayat">Riwayat</a><a href="#tarif">Tarif</a></nav></header>
+<main>
+<p class="label">Sistem Parkir — Motor &amp; Mobil</p>
+<h1>Masuk, parkir,<br>bayar pas keluar.</h1>
+<p class="lead">Motor Rp2.000 jam pertama, Rp1.000 per jam berikut. Mobil Rp5.000 jam pertama, Rp2.000 per jam berikut. Durasi dibulatkan ke atas per jam.</p>
+<div class="stats">
+<div class="stat"><b id="stat-dalam">0</b><span>Di dalam</span></div>
+<div class="stat"><b id="stat-selesai">0</b><span>Selesai</span></div>
+<div class="stat"><b id="stat-pendapatan">Rp0</b><span>Pendapatan</span></div>
+<div class="stat"><b id="stat-total">0</b><span>Total tiket</span></div>
+</div>
+<div id="notice" class="notice">Selamat datang di Sistem Parkir.</div>
+<section id="masuk"><div class="grid"><div><p class="label">Masuk</p><h2>Kendaraan masuk.</h2><p class="lead">Isi plat dan jenis kendaraan. Jam masuk kosong berarti sekarang.</p></div>
+<div><form onsubmit="masuk(event)">
+<div class="field"><label for="plat">Plat nomor</label><input id="plat" placeholder="B 1234 ABC" required></div>
+<div class="field"><label for="tipe">Jenis kendaraan</label><select id="tipe"><option value="motor">Motor</option><option value="mobil">Mobil</option></select></div>
+<div class="field"><label for="jam-masuk">Jam masuk</label><input id="jam-masuk" type="datetime-local"></div>
+<button class="btn" type="submit">Catat Masuk &rarr;</button>
+</form></div></div></section>
+<section id="parkir"><p class="label">Sedang Parkir</p><h2>Yang masih di dalam.</h2><div id="aktif" style="margin-top:1.5rem"></div></section>
+<section id="riwayat"><p class="label">Riwayat</p><h2>Tiket selesai.</h2><div id="riwayat-list" style="margin-top:1.5rem"></div></section>
+<section id="tarif"><p class="label">Tarif</p><h2>Hitung biaya.</h2>
+<div class="grid"><div class="card"><span class="chip">Motor</span><h3>Rp2.000 + Rp1.000/jam</h3><p class="meta">Jam pertama Rp2.000, jam berikut Rp1.000. Contoh: 79 menit dibulatkan jadi 2 jam = Rp3.000.</p></div>
+<div class="card"><span class="chip">Mobil</span><h3>Rp5.000 + Rp2.000/jam</h3><p class="meta">Jam pertama Rp5.000, jam berikut Rp2.000. Contoh: 08:00–13:00, 5 jam = Rp13.000.</p></div></div></section>
+</main>
+<footer><p class="label">Sistem Parkir — Motor &amp; Mobil</p></footer>
+<script>
+let API='http://127.0.0.1:8000';
+let tickets=[];
+function rupiah(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
+function setNotice(m,e){const el=document.getElementById('notice');el.textContent=m;el.classList.toggle('error',!!e)}
+async function api(path,opts){const r=await fetch(API+path,opts);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||('HTTP '+r.status));return d}
+async function muat(){try{tickets=await api('/parkir')}catch(e){tickets=[];setNotice('API tidak terjangkau — jalankan server dulu.',true)}render()}
+function estimasi(t){const masuk=new Date(t.jam_masuk);const jam=Math.max(1,Math.ceil((Date.now()-masuk)/3600000));return jam*t.tarif_jam_pertama===0?0:t.tarif_jam_pertama+(jam-1)*t.tarif_jam_berikut}
+function render(){
+ const aktif=tickets.filter(t=>t.status==='parkir'),selesai=tickets.filter(t=>t.status==='selesai');
+ document.getElementById('stat-dalam').textContent=aktif.length;
+ document.getElementById('stat-selesai').textContent=selesai.length;
+ document.getElementById('stat-pendapatan').textContent=rupiah(selesai.reduce((s,t)=>s+t.total_bayar,0));
+ document.getElementById('stat-total').textContent=tickets.length;
+ document.getElementById('aktif').innerHTML=aktif.length?aktif.map(t=>`<article class="card"><div><span class="chip">${t.jenis} · parkir</span><h3>${t.plat}</h3><p class="meta">Masuk ${t.jam_masuk.replace('T',' ')} · Estimasi sekarang ${rupiah(estimasi(t))}</p><div class="field"><label>Jam keluar</label><input type="datetime-local" id="keluar-${t.id}"></div><button class="btn" onclick="keluar(${t.id})">Keluar &rarr;</button></div></article>`).join(''):'<p>Tidak ada kendaraan di dalam.</p>';
+ document.getElementById('riwayat-list').innerHTML=selesai.length?selesai.map(t=>`<article class="card"><div><span class="chip">${t.jenis} · selesai</span><h3>${t.plat}</h3><p class="meta">${t.jam_masuk.replace('T',' ')} &rarr; ${t.jam_keluar?t.jam_keluar.replace('T',' '):'-'} · ${t.durasi_jam} jam · Total ${rupiah(t.total_bayar)}</p></div></article>`).join(''):'<p>Belum ada tiket selesai.</p>';
+}
+async function masuk(e){e.preventDefault();const body={plat:document.getElementById('plat').value,tipe:document.getElementById('tipe').value,jam_masuk:document.getElementById('jam-masuk').value?new Date(document.getElementById('jam-masuk').value).toISOString().slice(0,19):null};try{const t=await api('/parkir/masuk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});setNotice(`Plat ${t.plat} masuk. Tiket #${t.id}.`);e.target.reset();await muat()}catch(err){setNotice(err.message,true)}}
+async function keluar(id){const v=document.getElementById('keluar-'+id).value;const body={tiket_id:id,jam_keluar:v?new Date(v).toISOString().slice(0,19):null};try{const t=await api('/parkir/keluar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});setNotice(`Plat ${t.plat} keluar. ${t.durasi_jam} jam · Total ${rupiah(t.total_bayar)}.`);await muat()}catch(err){setNotice(err.message,true)}}
+if(window.location.port==='8000'||window.location.pathname.startsWith('/ui')){API=window.location.origin}
+muat();
+</script>
+</body>
+</html>
